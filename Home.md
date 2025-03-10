@@ -1,126 +1,196 @@
-<h1 data-sourcepos="1:1-1:25">Trace Event Logger Wiki</h1><p data-sourcepos="3:1-3:139">This wiki documents the Trace Event Logger, a Java utility designed for generating fast JSON traces for performance analysis and debugging.</p><h2 data-sourcepos="5:1-5:11">Overview</h2><p data-sourcepos="7:1-7:338">The Trace Event Logger leverages the Java Util Logging (JUL) framework to produce structured, JSON-like trace logs. It's designed for simplicity and clarity, prioritizing ease of use over extreme performance optimization. It offers features like asynchronous writing, snapshotting for slow transactions, and detailed event categorization.</p><p data-sourcepos="9:1-9:17"><strong>Key Features:</strong></p><ul data-sourcepos="11:1-19:0">
-<li data-sourcepos="11:1-11:80"><strong>Fast JSON Traces:</strong> Generates JSON-formatted trace events for easy analysis.</li>
-<li data-sourcepos="12:1-12:62"><strong>JUL-Based:</strong> Built on the standard Java logging framework.</li>
-<li data-sourcepos="13:1-13:81"><strong>Asynchronous Writing:</strong> Uses <code>AsyncFileHandler</code> for improved I/O performance.</li>
-<li data-sourcepos="14:1-14:65"><strong>Snapshotting:</strong> <code>SnapshotHandler</code> captures slow transactions.</li>
-<li data-sourcepos="15:1-15:63"><strong>Entry-Exit Analysis:</strong> Facilitates method and flow tracing.</li>
-<li data-sourcepos="16:1-16:124"><strong>Detailed Event Types:</strong> Supports durations, asynchronous nested messages, flows, object tracking, markers, and counters.</li>
-<li data-sourcepos="17:1-17:107"><strong>Integration with Trace Visualization Tools:</strong> Compatible with Chrome Tracing and Eclipse Trace Compass.</li>
-<li data-sourcepos="18:1-19:0"><strong>JMX Monitoring:</strong> Provides JMX beans for performance monitoring.</li>
-</ul><h2 data-sourcepos="20:1-20:14">Event Types</h2><p data-sourcepos="22:1-22:40">The logger supports various event types:</p><ul data-sourcepos="24:1-44:0">
-<li data-sourcepos="24:1-28:25"><strong>Durations:</strong>
-<ul data-sourcepos="25:5-28:25">
-<li data-sourcepos="25:5-25:16"><code>B</code>: Begin</li>
-<li data-sourcepos="26:5-26:14"><code>E</code>: End</li>
-<li data-sourcepos="27:5-27:41"><code>X</code>: Complete (event with duration)</li>
-<li data-sourcepos="28:5-28:25"><code>i</code>: Instant / Info</li>
-</ul>
-</li>
-<li data-sourcepos="29:1-32:21"><strong>Asynchronous Nested Messages:</strong>
-<ul data-sourcepos="30:5-32:21">
-<li data-sourcepos="30:5-30:23"><code>b</code>: Nested Begin</li>
-<li data-sourcepos="31:5-31:22"><code>n</code>: Nested Info</li>
-<li data-sourcepos="32:5-32:21"><code>e</code>: Nested End</li>
-</ul>
-</li>
-<li data-sourcepos="33:1-36:19"><strong>Flows:</strong>
-<ul data-sourcepos="34:5-36:19">
-<li data-sourcepos="34:5-34:21"><code>s</code>: Flow Begin</li>
-<li data-sourcepos="35:5-35:27"><code>t</code>: Flow Step (Info)</li>
-<li data-sourcepos="36:5-36:19"><code>f</code>: Flow End</li>
-</ul>
-</li>
-<li data-sourcepos="37:1-39:27"><strong>Object Tracking:</strong>
-<ul data-sourcepos="38:5-39:27">
-<li data-sourcepos="38:5-38:25"><code>N</code>: Object Created</li>
-<li data-sourcepos="39:5-39:27"><code>D</code>: Object Destroyed</li>
-</ul>
-</li>
-<li data-sourcepos="40:1-41:23"><strong>Mark Events:</strong>
-<ul data-sourcepos="41:5-41:23">
-<li data-sourcepos="41:5-41:23"><code>R</code>: Marker Event</li>
-</ul>
-</li>
-<li data-sourcepos="42:1-44:0"><strong>Counter Events:</strong>
-<ul data-sourcepos="43:5-44:0">
-<li data-sourcepos="43:5-44:0"><code>C</code>: Counter Event</li>
-</ul>
-</li>
-</ul><h2 data-sourcepos="45:1-45:8">Usage</h2><h3 data-sourcepos="47:1-47:19">Instrumentation</h3><ul data-sourcepos="49:1-53:0">
-<li data-sourcepos="49:1-49:123"><strong>Durations and Flows:</strong> Use <code>LogUtils.ScopeLog</code> for simple methods and <code>LogUtils.FlowScopeLog</code> for cross-thread linking.</li>
-<li data-sourcepos="50:1-50:82"><strong>Asynchronous Nested Messages:</strong> Utilize <code>traceAsyncStart</code> and <code>traceAsyncEnd</code>.</li>
-<li data-sourcepos="51:1-51:81"><strong>Object Tracking:</strong> Employ <code>traceObjectCreation</code> and <code>traceObjectDestruction</code>.</li>
-<li data-sourcepos="52:1-53:0"><strong>Free-Form Tracing:</strong> Use <code>traceInstant</code>.</li>
-</ul><h3 data-sourcepos="54:1-54:12">Examples</h3><p data-sourcepos="56:1-56:24"><strong>Basic Scope Logging:</strong></p><response-element class="" ng-version="0.0.0-PLACEHOLDER"><!----><!----><!----><!----><!----><!----><!----><!----><code-block _nghost-ng-c112993350="" class="ng-tns-c112993350-23 ng-star-inserted" style=""><!----><!----><div _ngcontent-ng-c112993350="" class="code-block ng-tns-c112993350-23 ng-trigger ng-trigger-codeBlockRevealAnimation" jslog="223238;track:impression;BardVeMetadataKey:[[&quot;r_12c285a2d13e4447&quot;,&quot;c_59b20858a457997e&quot;,null,&quot;rc_9671150d0792b44b&quot;,null,null,&quot;en&quot;,null,1,null,null,1,0]]" style="display: block;"><div _ngcontent-ng-c112993350="" class="code-block-decoration header-formatted gds-title-s ng-tns-c112993350-23 ng-star-inserted" style=""><span _ngcontent-ng-c112993350="" class="ng-tns-c112993350-23">Java</span><div _ngcontent-ng-c112993350="" class="buttons ng-tns-c112993350-23 ng-star-inserted"><button _ngcontent-ng-c112993350="" aria-label="Copy code" mat-icon-button="" mattooltip="Copy code" class="mat-mdc-tooltip-trigger copy-button mdc-icon-button mat-mdc-icon-button ng-tns-c112993350-23 mat-unthemed mat-mdc-button-base ng-star-inserted" mat-ripple-loader-uninitialized="" mat-ripple-loader-class-name="mat-mdc-button-ripple" mat-ripple-loader-centered="" jslog="179062;track:generic_click,impression;BardVeMetadataKey:[[&quot;r_12c285a2d13e4447&quot;,&quot;c_59b20858a457997e&quot;,null,&quot;rc_9671150d0792b44b&quot;,null,null,&quot;en&quot;,null,1,null,null,1,0]];mutable:true"><span class="mat-mdc-button-persistent-ripple mdc-icon-button__ripple"></span><mat-icon _ngcontent-ng-c112993350="" role="img" fonticon="content_copy" class="mat-icon notranslate google-symbols mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" data-mat-icon-name="content_copy"></mat-icon><span class="mat-focus-indicator"></span><span class="mat-mdc-button-touch-target"></span></button><!----><!----></div><!----></div><!----><div _ngcontent-ng-c112993350="" class="formatted-code-block-internal-container ng-tns-c112993350-23"><div _ngcontent-ng-c112993350="" class="animated-opacity ng-tns-c112993350-23"><pre _ngcontent-ng-c112993350="" class="ng-tns-c112993350-23"><code _ngcontent-ng-c112993350="" role="text" data-test-id="code-content" class="code-container formatted ng-tns-c112993350-23" data-sourcepos="58:1-77:1"><span class="hljs-keyword">import</span> java.io.FileWriter;
-<span class="hljs-keyword">import</span> java.util.logging.Level;
-<span class="hljs-keyword">import</span> java.util.logging.Logger;
-<span class="hljs-keyword">import</span> org.eclipse.tracecompass.traceeventlogger.LogUtils;
+# Trace Event Logger
 
-<span class="hljs-keyword">public</span> <span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">SlappyWag</span> </span>{
-    <span class="hljs-keyword">private</span> <span class="hljs-keyword">static</span> Logger logger = Logger.getAnonymousLogger();
+This logger is based on JUL to allow fast JSON traces to be written to disk. It is not lockless or nanosecond precise, but is fast and simple to use and configure.
 
-    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-keyword">void</span> <span class="hljs-title">main</span><span class="hljs-params">(String[] args)</span> </span>{
-        System.out.println(<span class="hljs-string">"The program will write hello 10x between two scope logs\n"</span>);
-        <span class="hljs-keyword">try</span> (LogUtils.ScopeLog sl = <span class="hljs-keyword">new</span> LogUtils.ScopeLog(logger, Level.FINE, <span class="hljs-string">"writing to file"</span>);
-             FileWriter fw = <span class="hljs-keyword">new</span> FileWriter(<span class="hljs-string">"test.txt"</span>)) {
-            <span class="hljs-keyword">for</span> (<span class="hljs-keyword">int</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">10</span>; i++) {
-                fw.write(<span class="hljs-string">"Hello world "</span> + i);
+A snapshot taker is provided in order to write slow transactions onto disk.
+
+An asynchronous writer is available for putting the IO bottleneck on another thread. It is typically much faster than the FileHandler from JUL.
+
+This is a logger helper designed to facilitate entry-exit analysis. The events generated by this logger are saved in a JSON-like message format, providing extra information associated with each event. The typical event types include:
+
+- **Durations:**
+  - **B:** Begin
+  - **E:** End
+  - **X:** Complete (event with a duration field)
+  - **i:** Instant / Info
+
+- **Asynchronous Nested Messages:**
+  - **b:** Nested Begin
+  - **n:** Nested Info
+  - **e:** Nested End
+
+- **Flows:**
+  - **s:** Flow Begin
+  - **t:** Flow Step (Info)
+  - **f:** Flow End
+
+- **Object Tracking:**
+  - **N:** Object Created
+  - **D:** Object Destroyed
+
+- **Mark Events:**
+  - **R:** Marker Event
+
+- **Counter Events:**
+  - **C:** Counter Event
+
+## Usage
+
+To use **durations** and/or **flows**, refer to ScopeLog and FlowScopeLog. Durations are typically used to instrument simple methods, while flows are preferred when there are links to be made with other threads.
+
+To use **Asynchronous Nested Messages**, check traceAsyncStart and traceAsyncEnd].
+
+To use **Object Tracking**, see traceObjectCreation and traceObjectDestruction.
+
+To use free form tracing, check traceInstant.
+
+### Examples
+
+
+To instrument
+
+```java
+import java.io.FileWriter;
+
+public class SlappyWag {
+    public static void main(String[] args) {
+        System.out.println("The program will write hello 10x between two scope logs\n");
+        try (FileWriter fw = new FileWriter("test.txt")) {
+            for (int i = 0; i < 10; i++) {
+                fw.write("Hello world "+ i);
             }
         }
     }
 }
-</code></pre><!----><!----><!----></div></div></div><!----><!----><!----></code-block><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----></response-element><p data-sourcepos="79:1-79:17"><strong>Trace Output:</strong></p><response-element class="" ng-version="0.0.0-PLACEHOLDER"><!----><!----><!----><!----><!----><!----><!----><!----><code-block _nghost-ng-c112993350="" class="ng-tns-c112993350-24 ng-star-inserted" style=""><!----><!----><div _ngcontent-ng-c112993350="" class="code-block ng-tns-c112993350-24 ng-trigger ng-trigger-codeBlockRevealAnimation" jslog="223238;track:impression;BardVeMetadataKey:[[&quot;r_12c285a2d13e4447&quot;,&quot;c_59b20858a457997e&quot;,null,&quot;rc_9671150d0792b44b&quot;,null,null,&quot;en&quot;,null,1,null,null,1,0]]" style="display: block;"><div _ngcontent-ng-c112993350="" class="code-block-decoration header-formatted gds-title-s ng-tns-c112993350-24 ng-star-inserted" style=""><span _ngcontent-ng-c112993350="" class="ng-tns-c112993350-24">JSON</span><div _ngcontent-ng-c112993350="" class="buttons ng-tns-c112993350-24 ng-star-inserted"><button _ngcontent-ng-c112993350="" aria-label="Copy code" mat-icon-button="" mattooltip="Copy code" class="mat-mdc-tooltip-trigger copy-button mdc-icon-button mat-mdc-icon-button ng-tns-c112993350-24 mat-unthemed mat-mdc-button-base ng-star-inserted" mat-ripple-loader-uninitialized="" mat-ripple-loader-class-name="mat-mdc-button-ripple" mat-ripple-loader-centered="" jslog="179062;track:generic_click,impression;BardVeMetadataKey:[[&quot;r_12c285a2d13e4447&quot;,&quot;c_59b20858a457997e&quot;,null,&quot;rc_9671150d0792b44b&quot;,null,null,&quot;en&quot;,null,1,null,null,1,0]];mutable:true"><span class="mat-mdc-button-persistent-ripple mdc-icon-button__ripple"></span><mat-icon _ngcontent-ng-c112993350="" role="img" fonticon="content_copy" class="mat-icon notranslate google-symbols mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" data-mat-icon-name="content_copy"></mat-icon><span class="mat-focus-indicator"></span><span class="mat-mdc-button-touch-target"></span></button><!----><!----></div><!----></div><!----><div _ngcontent-ng-c112993350="" class="formatted-code-block-internal-container ng-tns-c112993350-24"><div _ngcontent-ng-c112993350="" class="animated-opacity ng-tns-c112993350-24"><pre _ngcontent-ng-c112993350="" class="ng-tns-c112993350-24"><code _ngcontent-ng-c112993350="" role="text" data-test-id="code-content" class="code-container formatted ng-tns-c112993350-24" data-sourcepos="81:1-84:30">{<span class="hljs-attr">"ts"</span>:<span class="hljs-number">0</span>,<span class="hljs-attr">"ph"</span>:<span class="hljs-string">"B"</span>,<span class="hljs-attr">"tid"</span>:<span class="hljs-number">1</span>,<span class="hljs-attr">"name"</span>:<span class="hljs-string">"writing to file"</span>}
-{<span class="hljs-attr">"ts"</span>:<span class="hljs-number">100000</span>,<span class="hljs-attr">"ph"</span>:<span class="hljs-string">"E"</span>,<span class="hljs-attr">"tid"</span>:<span class="hljs-number">1</span>}
-</code></pre><!----><!----><!----></div></div></div><!----><!----><!----></code-block><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----></response-element><p data-sourcepos="86:1-86:31"><strong>More Complex Scope Logging:</strong></p><response-element class="" ng-version="0.0.0-PLACEHOLDER"><!----><!----><!----><!----><!----><!----><!----><!----><code-block _nghost-ng-c112993350="" class="ng-tns-c112993350-25 ng-star-inserted" style=""><!----><!----><div _ngcontent-ng-c112993350="" class="code-block ng-tns-c112993350-25 ng-trigger ng-trigger-codeBlockRevealAnimation" jslog="223238;track:impression;BardVeMetadataKey:[[&quot;r_12c285a2d13e4447&quot;,&quot;c_59b20858a457997e&quot;,null,&quot;rc_9671150d0792b44b&quot;,null,null,&quot;en&quot;,null,1,null,null,1,0]]" style="display: block;"><div _ngcontent-ng-c112993350="" class="code-block-decoration header-formatted gds-title-s ng-tns-c112993350-25 ng-star-inserted" style=""><span _ngcontent-ng-c112993350="" class="ng-tns-c112993350-25">Java</span><div _ngcontent-ng-c112993350="" class="buttons ng-tns-c112993350-25 ng-star-inserted"><button _ngcontent-ng-c112993350="" aria-label="Copy code" mat-icon-button="" mattooltip="Copy code" class="mat-mdc-tooltip-trigger copy-button mdc-icon-button mat-mdc-icon-button ng-tns-c112993350-25 mat-unthemed mat-mdc-button-base ng-star-inserted" mat-ripple-loader-uninitialized="" mat-ripple-loader-class-name="mat-mdc-button-ripple" mat-ripple-loader-centered="" jslog="179062;track:generic_click,impression;BardVeMetadataKey:[[&quot;r_12c285a2d13e4447&quot;,&quot;c_59b20858a457997e&quot;,null,&quot;rc_9671150d0792b44b&quot;,null,null,&quot;en&quot;,null,1,null,null,1,0]];mutable:true"><span class="mat-mdc-button-persistent-ripple mdc-icon-button__ripple"></span><mat-icon _ngcontent-ng-c112993350="" role="img" fonticon="content_copy" class="mat-icon notranslate google-symbols mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" data-mat-icon-name="content_copy"></mat-icon><span class="mat-focus-indicator"></span><span class="mat-mdc-button-touch-target"></span></button><!----><!----></div><!----></div><!----><div _ngcontent-ng-c112993350="" class="formatted-code-block-internal-container ng-tns-c112993350-25"><div _ngcontent-ng-c112993350="" class="animated-opacity ng-tns-c112993350-25"><pre _ngcontent-ng-c112993350="" class="ng-tns-c112993350-25"><code _ngcontent-ng-c112993350="" role="text" data-test-id="code-content" class="code-container formatted ng-tns-c112993350-25" data-sourcepos="88:1-93:1"><span class="hljs-keyword">try</span> (LogUtils.ScopeLog linksLogger = <span class="hljs-keyword">new</span> LogUtils.ScopeLog(logger, Level.CONFIG, <span class="hljs-string">"Perform Query"</span>)) {
-    ss.updateAllReferences();
-    dataStore.addAll(ss.query(ts, trace));
-}
-</code></pre><!----><!----><!----></div></div></div><!----><!----><!----></code-block><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----></response-element><p data-sourcepos="95:1-95:17"><strong>Trace Output:</strong></p><response-element class="" ng-version="0.0.0-PLACEHOLDER"><!----><!----><!----><!----><!----><!----><!----><!----><code-block _nghost-ng-c112993350="" class="ng-tns-c112993350-26 ng-star-inserted" style=""><!----><!----><div _ngcontent-ng-c112993350="" class="code-block ng-tns-c112993350-26 ng-trigger ng-trigger-codeBlockRevealAnimation" jslog="223238;track:impression;BardVeMetadataKey:[[&quot;r_12c285a2d13e4447&quot;,&quot;c_59b20858a457997e&quot;,null,&quot;rc_9671150d0792b44b&quot;,null,null,&quot;en&quot;,null,1,null,null,1,0]]" style="display: block;"><div _ngcontent-ng-c112993350="" class="code-block-decoration header-formatted gds-title-s ng-tns-c112993350-26 ng-star-inserted" style=""><span _ngcontent-ng-c112993350="" class="ng-tns-c112993350-26">JSON</span><div _ngcontent-ng-c112993350="" class="buttons ng-tns-c112993350-26 ng-star-inserted"><button _ngcontent-ng-c112993350="" aria-label="Copy code" mat-icon-button="" mattooltip="Copy code" class="mat-mdc-tooltip-trigger copy-button mdc-icon-button mat-mdc-icon-button ng-tns-c112993350-26 mat-unthemed mat-mdc-button-base ng-star-inserted" mat-ripple-loader-uninitialized="" mat-ripple-loader-class-name="mat-mdc-button-ripple" mat-ripple-loader-centered="" jslog="179062;track:generic_click,impression;BardVeMetadataKey:[[&quot;r_12c285a2d13e4447&quot;,&quot;c_59b20858a457997e&quot;,null,&quot;rc_9671150d0792b44b&quot;,null,null,&quot;en&quot;,null,1,null,null,1,0]];mutable:true"><span class="mat-mdc-button-persistent-ripple mdc-icon-button__ripple"></span><mat-icon _ngcontent-ng-c112993350="" role="img" fonticon="content_copy" class="mat-icon notranslate google-symbols mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" data-mat-icon-name="content_copy"></mat-icon><span class="mat-focus-indicator"></span><span class="mat-mdc-button-touch-target"></span></button><!----><!----></div><!----></div><!----><div _ngcontent-ng-c112993350="" class="formatted-code-block-internal-container ng-tns-c112993350-26"><div _ngcontent-ng-c112993350="" class="animated-opacity ng-tns-c112993350-26"><pre _ngcontent-ng-c112993350="" class="ng-tns-c112993350-26"><code _ngcontent-ng-c112993350="" role="text" data-test-id="code-content" class="code-container formatted ng-tns-c112993350-26" data-sourcepos="97:1-100:29">{<span class="hljs-attr">"ts"</span>:<span class="hljs-number">12345</span>,<span class="hljs-attr">"ph"</span>:<span class="hljs-string">"B"</span>,<span class="hljs-attr">"tid"</span>:<span class="hljs-number">1</span>,<span class="hljs-attr">"name"</span>:<span class="hljs-string">"Perform Query"</span>}
-{<span class="hljs-attr">"ts"</span>:<span class="hljs-number">12366</span>,<span class="hljs-attr">"ph"</span>:<span class="hljs-string">"E"</span>,<span class="hljs-attr">"tid"</span>:<span class="hljs-number">1</span>}
-</code></pre><!----><!----><!----></div></div></div><!----><!----><!----></code-block><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----></response-element><h3 data-sourcepos="102:1-102:22">Logger Termination</h3><p data-sourcepos="104:1-104:126">Since the <code>AsyncFileHandler</code> uses a separate thread, it's necessary to terminate the logger thread at the end of your program.</p><response-element class="" ng-version="0.0.0-PLACEHOLDER"><!----><!----><!----><!----><!----><!----><!----><!----><code-block _nghost-ng-c112993350="" class="ng-tns-c112993350-27 ng-star-inserted" style=""><!----><!----><div _ngcontent-ng-c112993350="" class="code-block ng-tns-c112993350-27 ng-trigger ng-trigger-codeBlockRevealAnimation" jslog="223238;track:impression;BardVeMetadataKey:[[&quot;r_12c285a2d13e4447&quot;,&quot;c_59b20858a457997e&quot;,null,&quot;rc_9671150d0792b44b&quot;,null,null,&quot;en&quot;,null,1,null,null,1,0]]" style="display: block;"><div _ngcontent-ng-c112993350="" class="code-block-decoration header-formatted gds-title-s ng-tns-c112993350-27 ng-star-inserted" style=""><span _ngcontent-ng-c112993350="" class="ng-tns-c112993350-27">Java</span><div _ngcontent-ng-c112993350="" class="buttons ng-tns-c112993350-27 ng-star-inserted"><button _ngcontent-ng-c112993350="" aria-label="Copy code" mat-icon-button="" mattooltip="Copy code" class="mat-mdc-tooltip-trigger copy-button mdc-icon-button mat-mdc-icon-button ng-tns-c112993350-27 mat-unthemed mat-mdc-button-base ng-star-inserted" mat-ripple-loader-uninitialized="" mat-ripple-loader-class-name="mat-mdc-button-ripple" mat-ripple-loader-centered="" jslog="179062;track:generic_click,impression;BardVeMetadataKey:[[&quot;r_12c285a2d13e4447&quot;,&quot;c_59b20858a457997e&quot;,null,&quot;rc_9671150d0792b44b&quot;,null,null,&quot;en&quot;,null,1,null,null,1,0]];mutable:true"><span class="mat-mdc-button-persistent-ripple mdc-icon-button__ripple"></span><mat-icon _ngcontent-ng-c112993350="" role="img" fonticon="content_copy" class="mat-icon notranslate google-symbols mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" data-mat-icon-name="content_copy"></mat-icon><span class="mat-focus-indicator"></span><span class="mat-mdc-button-touch-target"></span></button><!----><!----></div><!----></div><!----><div _ngcontent-ng-c112993350="" class="formatted-code-block-internal-container ng-tns-c112993350-27"><div _ngcontent-ng-c112993350="" class="animated-opacity ng-tns-c112993350-27"><pre _ngcontent-ng-c112993350="" class="ng-tns-c112993350-27"><code _ngcontent-ng-c112993350="" role="text" data-test-id="code-content" class="code-container formatted ng-tns-c112993350-27" data-sourcepos="106:1-121:1"><span class="hljs-keyword">import</span> java.util.logging.LogManager;
-<span class="hljs-keyword">import</span> java.util.logging.Logger;
+```
 
-<span class="hljs-keyword">public</span> <span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">SlappyWag</span> </span>{
-    <span class="hljs-keyword">private</span> <span class="hljs-keyword">static</span> Logger logger = Logger.getAnonymousLogger();
+one needs to add to the try-with-resources block a scopewriter
 
-    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-keyword">void</span> <span class="hljs-title">main</span><span class="hljs-params">(String[] args)</span> </span>{
-        <span class="hljs-comment">// Your code...</span>
+```java
+import java.io.FileWriter;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import org.eclipse.tracecompass.traceeventlogger.LogUtils;
 
-        LogManager.getLogManager().reset();
+public class SlappyWag {
+    
+    private static Logger logger = Logger.getAnonymousLogger();
+    
+    public static void main(String[] args) {
+        // Set the logger level based on your requirements
+        // logger.setLevel(Level.FINE);
 
-        <span class="hljs-comment">// End of your program</span>
+        System.out.println("The program will write hello 10x between two scope logs\n");
+        try (LogUtils.ScopeLog sl = new LogUtils.ScopeLog(logger, Level.FINE, "writing to file"); FileWriter fw = new FileWriter("test.txt")) {
+            for (int i = 0; i < 10; i++) {
+                fw.write("Hello world "+ i);
+            }
+        }
     }
 }
-</code></pre><!----><!----><!----></div></div></div><!----><!----><!----></code-block><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----></response-element><h3 data-sourcepos="123:1-123:19">Viewing Results</h3><ul data-sourcepos="125:1-127:0">
-<li data-sourcepos="125:1-125:75"><strong>Chrome Tracing:</strong> Open <code>chrome://tracing</code> and load the JSON trace file.</li>
-<li data-sourcepos="126:1-127:0"><strong>Eclipse Trace Compass:</strong> Install the "Trace Compass TraceEvent Parser" add-on.</li>
-</ul><p data-sourcepos="128:1-128:68">If the trace is malformed, use the <code>jsonify.py</code> script to repair it:</p><response-element class="" ng-version="0.0.0-PLACEHOLDER"><!----><!----><!----><!----><!----><!----><!----><!----><code-block _nghost-ng-c112993350="" class="ng-tns-c112993350-28 ng-star-inserted" style=""><!----><!----><div _ngcontent-ng-c112993350="" class="code-block ng-tns-c112993350-28 ng-trigger ng-trigger-codeBlockRevealAnimation" jslog="223238;track:impression;BardVeMetadataKey:[[&quot;r_12c285a2d13e4447&quot;,&quot;c_59b20858a457997e&quot;,null,&quot;rc_9671150d0792b44b&quot;,null,null,&quot;en&quot;,null,1,null,null,1,0]]" style="display: block;"><div _ngcontent-ng-c112993350="" class="code-block-decoration header-formatted gds-title-s ng-tns-c112993350-28 ng-star-inserted" style=""><span _ngcontent-ng-c112993350="" class="ng-tns-c112993350-28">Bash</span><div _ngcontent-ng-c112993350="" class="buttons ng-tns-c112993350-28 ng-star-inserted"><button _ngcontent-ng-c112993350="" aria-label="Copy code" mat-icon-button="" mattooltip="Copy code" class="mat-mdc-tooltip-trigger copy-button mdc-icon-button mat-mdc-icon-button ng-tns-c112993350-28 mat-unthemed mat-mdc-button-base ng-star-inserted" mat-ripple-loader-uninitialized="" mat-ripple-loader-class-name="mat-mdc-button-ripple" mat-ripple-loader-centered="" jslog="179062;track:generic_click,impression;BardVeMetadataKey:[[&quot;r_12c285a2d13e4447&quot;,&quot;c_59b20858a457997e&quot;,null,&quot;rc_9671150d0792b44b&quot;,null,null,&quot;en&quot;,null,1,null,null,1,0]];mutable:true"><span class="mat-mdc-button-persistent-ripple mdc-icon-button__ripple"></span><mat-icon _ngcontent-ng-c112993350="" role="img" fonticon="content_copy" class="mat-icon notranslate google-symbols mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" data-mat-icon-name="content_copy"></mat-icon><span class="mat-focus-indicator"></span><span class="mat-mdc-button-touch-target"></span></button><!----><!----></div><!----></div><!----><div _ngcontent-ng-c112993350="" class="formatted-code-block-internal-container ng-tns-c112993350-28"><div _ngcontent-ng-c112993350="" class="animated-opacity ng-tns-c112993350-28"><pre _ngcontent-ng-c112993350="" class="ng-tns-c112993350-28"><code _ngcontent-ng-c112993350="" role="text" data-test-id="code-content" class="code-container formatted ng-tns-c112993350-28" data-sourcepos="130:1-132:36">python3 jsonify.py LOG_FILE log.json
-</code></pre><!----><!----><!----></div></div></div><!----><!----><!----></code-block><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----></response-element><h3 data-sourcepos="134:1-134:18">JMX Monitoring</h3><p data-sourcepos="136:1-136:110">Enable JMX beans by adding <code>-DenableMonitoring=true</code> to the JVM arguments. Monitor using VisualVM or jconsole.</p><h2 data-sourcepos="138:1-138:14">Performance</h2><p data-sourcepos="140:1-140:76">The <code>AsyncFileHandler</code> significantly outperforms the standard <code>FileHandler</code>.</p><div class="horizontal-scroll-wrapper">
-<div class="table-block-component"><response-element class="" ng-version="0.0.0-PLACEHOLDER"><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!---->
-Action | Overhead (ns)
--- | --
-Instrumentation | 72
-AsyncFileHandler | 1100
-FileHandler | 45000
-Beans-Enabled AsyncFileHandler | 1400
+```
+Will generate the following trace
 
-</div><div _ngcontent-ng-c3870720159="" hide-from-message-actions="" class="table-footer hide-from-message-actions ng-star-inserted"><button _ngcontent-ng-c3870720159="" mat-button="" mat-ripple-loader-uninitialized="" mat-ripple-loader-class-name="mat-mdc-button-ripple" class="mdc-button mat-mdc-button mat-unthemed mat-mdc-button-base" jslog="184701;track:generic_click,impression;BardVeMetadataKey:[[&quot;r_12c285a2d13e4447&quot;,&quot;c_59b20858a457997e&quot;,null,null,null,null,null,null,1,null,null,null,0]]"><span class="mat-mdc-button-persistent-ripple mdc-button__ripple"></span><span class="mdc-button__label"><span _ngcontent-ng-c3870720159="" class="export-sheets-button"><span _ngcontent-ng-c3870720159="" class="export-sheets-icon"><mat-icon _ngcontent-ng-c3870720159="" role="img" fonticon="drive_spreadsheet" class="mat-icon notranslate google-symbols mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" data-mat-icon-name="drive_spreadsheet"></mat-icon></span><span _ngcontent-ng-c3870720159="">Export to Sheets</span></span></span><span class="mat-focus-indicator"></span><span class="mat-mdc-button-touch-target"></span></button></div><!----></div></table-block><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----></response-element></div>
-</div><h2 data-sourcepos="149:1-149:20">Design Philosophy</h2><ul data-sourcepos="151:1-154:0">
-<li data-sourcepos="151:1-151:42">Inspired by Google's Trace Event Format.</li>
-<li data-sourcepos="152:1-152:37">Prioritizes clarity and simplicity.</li>
-<li data-sourcepos="153:1-154:0">Performance is secondary to ease of use.</li>
-</ul><h2 data-sourcepos="155:1-155:10">Running</h2><ol data-sourcepos="157:1-168:0">
-<li data-sourcepos="157:1-162:0">
-<p data-sourcepos="157:5-157:102"><strong>Build:</strong> Compile your Java application with the <code>trace-event-logger-x.y.z.jar</code> in the classpath.</p>
-<response-element class="" ng-version="0.0.0-PLACEHOLDER"><!----><!----><!----><!----><!----><!----><!----><!----><code-block _nghost-ng-c112993350="" class="ng-tns-c112993350-29 ng-star-inserted" style=""><!----><!----><div _ngcontent-ng-c112993350="" class="code-block ng-tns-c112993350-29 ng-trigger ng-trigger-codeBlockRevealAnimation" jslog="223238;track:impression;BardVeMetadataKey:[[&quot;r_12c285a2d13e4447&quot;,&quot;c_59b20858a457997e&quot;,null,&quot;rc_9671150d0792b44b&quot;,null,null,&quot;en&quot;,null,1,null,null,1,0]]" style="display: block;"><div _ngcontent-ng-c112993350="" class="code-block-decoration header-formatted gds-title-s ng-tns-c112993350-29 ng-star-inserted" style=""><span _ngcontent-ng-c112993350="" class="ng-tns-c112993350-29">Bash</span><div _ngcontent-ng-c112993350="" class="buttons ng-tns-c112993350-29 ng-star-inserted"><button _ngcontent-ng-c112993350="" aria-label="Copy code" mat-icon-button="" mattooltip="Copy code" class="mat-mdc-tooltip-trigger copy-button mdc-icon-button mat-mdc-icon-button ng-tns-c112993350-29 mat-unthemed mat-mdc-button-base ng-star-inserted" mat-ripple-loader-uninitialized="" mat-ripple-loader-class-name="mat-mdc-button-ripple" mat-ripple-loader-centered="" jslog="179062;track:generic_click,impression;BardVeMetadataKey:[[&quot;r_12c285a2d13e4447&quot;,&quot;c_59b20858a457997e&quot;,null,&quot;rc_9671150d0792b44b&quot;,null,null,&quot;en&quot;,null,1,null,null,1,0]];mutable:true"><span class="mat-mdc-button-persistent-ripple mdc-icon-button__ripple"></span><mat-icon _ngcontent-ng-c112993350="" role="img" fonticon="content_copy" class="mat-icon notranslate google-symbols mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" data-mat-icon-name="content_copy"></mat-icon><span class="mat-focus-indicator"></span><span class="mat-mdc-button-touch-target"></span></button><!----><!----></div><!----></div><!----><div _ngcontent-ng-c112993350="" class="formatted-code-block-internal-container ng-tns-c112993350-29"><div _ngcontent-ng-c112993350="" class="animated-opacity ng-tns-c112993350-29"><pre _ngcontent-ng-c112993350="" class="ng-tns-c112993350-29"><code _ngcontent-ng-c112993350="" role="text" data-test-id="code-content" class="code-container formatted ng-tns-c112993350-29" data-sourcepos="159:5-161:53">javac -cp trace-event-logger-x.y.z.jar my-project
-</code></pre><!----><!----><!----></div></div></div><!----><!----><!----></code-block><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----></response-element>
-</li>
-<li data-sourcepos="163:1-168:0">
-<p data-sourcepos="163:5-163:84"><strong>Run:</strong> Execute the application with the logging configuration and module path.</p>
-<response-element class="" ng-version="0.0.0-PLACEHOLDER"><!----><!----><!----><!----><!----><!----><!----><!----><code-block _nghost-ng-c112993350="" class="ng-tns-c112993350-30 ng-star-inserted" style=""><!----><!----><div _ngcontent-ng-c112993350="" class="code-block ng-tns-c112993350-30 ng-trigger ng-trigger-codeBlockRevealAnimation" jslog="223238;track:impression;BardVeMetadataKey:[[&quot;r_12c285a2d13e4447&quot;,&quot;c_59b20858a457997e&quot;,null,&quot;rc_9671150d0792b44b&quot;,null,null,&quot;en&quot;,null,1,null,null,1,0]]" style="display: block;"><div _ngcontent-ng-c112993350="" class="code-block-decoration header-formatted gds-title-s ng-tns-c112993350-30 ng-star-inserted" style=""><span _ngcontent-ng-c112993350="" class="ng-tns-c112993350-30">Bash</span><div _ngcontent-ng-c112993350="" class="buttons ng-tns-c112993350-30 ng-star-inserted"><button _ngcontent-ng-c112993350="" aria-label="Copy code" mat-icon-button="" mattooltip="Copy code" class="mat-mdc-tooltip-trigger copy-button mdc-icon-button mat-mdc-icon-button ng-tns-c112993350-30 mat-unthemed mat-mdc-button-base ng-star-inserted" mat-ripple-loader-uninitialized="" mat-ripple-loader-class-name="mat-mdc-button-ripple" mat-ripple-loader-centered="" jslog="179062;track:generic_click,impression;BardVeMetadataKey:[[&quot;r_12c285a2d13e4447&quot;,&quot;c_59b20858a457997e&quot;,null,&quot;rc_9671150d0792b44b&quot;,null,null,&quot;en&quot;,null,1,null,null,1,0]];mutable:true"><span class="mat-mdc-button-persistent-ripple mdc-icon-button__ripple"></span><mat-icon _ngcontent-ng-c112993350="" role="img" fonticon="content_copy" class="mat-icon notranslate google-symbols mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" data-mat-icon-name="content_copy"></mat-icon><span class="mat-focus-indicator"></span><span class="mat-mdc-button-touch-target"></span></button><!----><!----></div><!----></div><!----><div _ngcontent-ng-c112993350="" class="formatted-code-block-internal-container ng-tns-c112993350-30"><div _ngcontent-ng-c112993350="" class="animated-opacity ng-tns-c112993350-30"><pre _ngcontent-ng-c112993350="" class="ng-tns-c112993350-30"><code _ngcontent-ng-c112993350="" role="text" data-test-id="code-content" class="code-container formatted ng-tns-c112993350-30" data-sourcepos="165:5-167:135">java -Djava.util.logging.config.file=path/to/logging.properties -p bin:path/to/trace-event-logger-x.y.z.jar -m package/path/to.Main
-</code></pre><!----><!----><!----></div></div></div><!----><!----><!----></code-block><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----></response-element>
-</li>
-</ol><h2 data-sourcepos="169:1-169:11">Handlers</h2><ul data-sourcepos="171:1-173:0">
-<li data-sourcepos="171:1-171:156"><strong><code>AsyncFileHandler</code> (<code>org.eclipse.tracecompass.traceeventlogger.AsyncFileHandler</code>):</strong> Asynchronous writing to disk. Requires explicit thread termination.</li>
-<li data-sourcepos="172:1-173:0"><strong><code>SnapshotHandler</code> (<code>org.eclipse.tracecompass.traceeventlogger.SnapshotHandler</code>):</strong> Captures events in a fixed-length queue and dumps them when a latency threshold is reached.</li>
-</ul><p data-sourcepos="174:1-174:166">This wiki provides a comprehensive overview of the Trace Event Logger, enabling developers to effectively utilize its features for performance analysis and debugging.</p>
+```json
+{"ts":0,"ph":"B","tid":1,"name":"writing to file"}
+{"ts":100000,"ph":"E","tid":1}
+```
+
+example 2:
+
+```java
+try (LogUtils.ScopeLog linksLogger = new LogUtils.ScopeLog(logger, Level.CONFIG, "Perform Query")) { //$NON-NLS-1$
+  ss.updateAllReferences();
+  dataStore.addAll(ss.query(ts, trace));
+}
+```
+
+will generate the following trace
+
+```json
+{"ts":12345,"ph":"B","tid":1,"name":"Perform Query"}
+{"ts":12366,"ph":"E","tid":1}
+```
+See more examples in javadoc.
+
+**P.S.: You may need to terminate the logger thread at the end of your program since the library cannot terminate it automatically.**
+```Java
+import java.util.logging.LogManager;
+import java.util.logging.Logger;
+
+public class SlappyWag {
+
+  private static Logger logger = Logger.getAnonymousLogger();
+
+  public static void main (String[] args) {
+    // Your code
+    // ...
+    
+    LogManager.getLogManager().reset();
+
+    // End of your program
+  }
+
+}
+```
+
+## Viewing results
+
+While one could open the traces in their favorite text editor, results are better with a GUI. One could open the resulting json files in either `chrome://tracing` or [Eclipse Trace Compass](https://eclipse.dev/tracecompass/). You will need to install trace event parser support by clicking on the `Tools->Add-ons...` menu and selecting **Trace Compass TraceEvent Parser** in trace compass to load the JSON files. If the trace is malformed due to a handler not being configured properly, the program `jsonify.py` supplied in the root of the project can help restore it. 
+
+```console
+// python 3 jsonify.py -input -output
+python3 jsonify.py LOG_FILE log.json
+```
+
+Another option would be to add the `-DenableMonitoring=true` flag to enable the JMX beans counters. These can be read using VisualVM or jconsole.
+
+[Video tutorial](https://www.youtube.com/watch?v=YCdzmcpOrK4)
+
+## Performance
+
+On an Intel i5-1145G7 @ 2.60GHz with an NVME hard drive, using an `AsyncFileHandler` instead of the classic `FileHandler` leads to events being logged from 45 us/event (`FileHandler`) to 1.1 us/event (`AsyncFileHandler`). In other words, `AsyncFileHandler` can write 900k events in the time it takes FileHandler to write 22k events
+One could also take advantage of the cache effect. If the data is not saturating the IO, speed is even higher.
+
+| Action                         | Overhead |
+|--------------------------------|---------:|
+| Instrumentation                |    72 ns |
+| AsyncFileHandler               |  1100 ns |
+| FileHandler                    | 45000 ns |
+| Beans-Enabled AsyncFileHandler |  1400 ns |
+
+## Design Philosophy
+
+The design philosophy of this class is heavily inspired by the trace event format of Google. The full specification is available [here](https://docs.google.com/document/d/1CvAClvFfyA5R-PhYUmn5OOQtYMH4h6I0nSsKchNAySU/edit?pli=1#).
+
+The main goals of this logger helper are clarity of output and simplicity for the developer. While performance is a nice-to-have, it is not the main concern of this helper. A minor performance impact compared to simply logging the events is to be expected.
+
+## Running
+
+The jar needs to be loaded for it to run. Assuming the jar is called `trace-event-logger-x.y.z.jar`, one would need to first build their java application with the jar in the *classpath* such as 
+
+```console
+user@host:~$ javac -cp trace-event-logger-x.y.z.jar my-project
+```
+	
+`-cp`: loads the jar
+
+and then, run it as 
+
+```console
+user@host:~$ java -Djava.util.logging.config.file=path/to/logging.properties -p bin:path/to/trace-event-logger-x.y.z.jar -m package/path/to.Main
+```
+
+`-Djava.util.logging.config.file`: the path of the `logging.properties`
+
+`-p`: the packages, the location of the classes and the external logging jar
+
+`-m`: the location of the main module to run.
+
+## Handlers
+
+There are two new `handler`s introduced.
+
+* The AsyncFileHandler: `org.eclipse.tracecompass.traceeventlogger.AsyncFileHandler` in the logging properties. It handles serialization and writing to disk in a separate thread from the caller. Note: this will require explicitly killing a process when it exits as it is a separate thread.
+
+* The SnapshotHandler: `org.eclipse.tracecompass.traceeventlogger.SnapshotHandler` in the logging properties. It writes all events to a fixed length queue (culling at the front when full) and dumps the entire queue to disk when a defined latency is hit, for example when a span lasts over 30 seconds.
