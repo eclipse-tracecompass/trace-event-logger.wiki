@@ -159,11 +159,11 @@ public class HelloWorldWar extends HttpServlet {
             throws ServletException, IOException {
             try(LogUtils.ScopeLog sl = new LogUtils.ScopeLog(logger, Level.FINER, "doGetHello");){
              
-        response.setContentType("text/html");
-        PrintWriter out = response.getWriter();
-        out.println("<html><body>");
-        out.println("<h1>Hello, World! From a WAR file!</h1>");
-        out.println("</body></html>");
+            response.setContentType("text/html");
+            PrintWriter out = response.getWriter();
+            out.println("<html><body>");
+            out.println("<h1>Hello, World! From a WAR file!</h1>");
+            out.println("</body></html>");
         }
     }
 
