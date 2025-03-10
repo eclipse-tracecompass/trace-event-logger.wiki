@@ -134,6 +134,77 @@ public class SlappyWag {
 }
 ```
 
+# Instrumenting a WAR file
+
+```java
+
+// HelloWorldWar.java
+import java.io.IOException;
+import java.io.PrintWriter;
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import org.eclipse.tracecompass.traceeventlogger.LogUtils;
+
+@WebServlet("/hello")
+public class HelloWorldWar extends HttpServlet {
+    private static Logger logger;
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+            try(LogUtils.ScopeLog sl = new LogUtils.ScopeLog(logger, Level.FINER, "doGetHello");){
+             
+        response.setContentType("text/html");
+        PrintWriter out = response.getWriter();
+        out.println("<html><body>");
+        out.println("<h1>Hello, World! From a WAR file!</h1>");
+        out.println("</body></html>");
+        }
+    }
+
+    public static void main(String[] args) {
+         logger = Logger.getAnonymousLogger();
+        List<String> myList = new ArrayList<>();
+        myList.add("Apple");
+        myList.add("Banana");
+        myList.add("Cherry");
+        myList.add("Date");
+        myList.add("Fig");
+
+        try (LogUtils.ScopeLog sl = new LogUtils.ScopeLog(logger, Level.FINER, "enhanced_for");){
+            for (String item : myList) {
+                System.out.println("Processing: " + item);
+                if (item.equals("Banana")) {
+                    myList.remove("Cherry"); // Removing an element *after* the current one.
+                }
+                if(item.equals("Date")){
+                    myList.remove("Fig");
+                }
+            }
+        } catch (java.util.ConcurrentModificationException e) {
+            LogUtils.traceInstant(logger, Level.WARNING, "cme", e.getMessage());
+            System.out.println("ConcurrentModificationException caught: " + e);
+        }
+
+    }
+}
+```
+
+The war file needs to be launched with
+
+```console
+-Xbootclasspath/a:./plugins/org.eclipse.tracecompass.trace-event-logger_x.y.z.jar
+-Xbootclasspath/a:%home%/.m2/repository/org/eclipse/tracecompass/trace-event-logger/x.y.z/trace-event-logger-x.y.z.jar
+ 
+```
+
+Then the war is instrumented.
+
 ## Viewing results
 
 While one could open the traces in their favorite text editor, results are better with a GUI. One could open the resulting json files in either `chrome://tracing` or [Eclipse Trace Compass](https://eclipse.dev/tracecompass/). You will need to install trace event parser support by clicking on the `Tools->Add-ons...` menu and selecting **Trace Compass TraceEvent Parser** in trace compass to load the JSON files. If the trace is malformed due to a handler not being configured properly, the program `jsonify.py` supplied in the root of the project can help restore it. 
