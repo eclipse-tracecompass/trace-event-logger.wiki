@@ -152,9 +152,7 @@ public class HelloWorldWar extends HttpServlet {
 ```
 
 The war file needs to be launched with
-
 ```console
--Xbootclasspath/a:./plugins/org.eclipse.tracecompass.trace-event-logger_x.y.z.jar
 -Xbootclasspath/a:%home%/.m2/repository/org/eclipse/tracecompass/trace-event-logger/x.y.z/trace-event-logger-x.y.z.jar
 ```
 
@@ -255,3 +253,13 @@ Generates
 {"ts": "1740543289440130.2", "ph": "E", "tid": 1, "pid": 1}]
 ```
 
+# Instrumenting an Eclipse Application
+
+
+For an eclipse application add 
+```console
+-Xbootclasspath/a:./plugins/org.eclipse.tracecompass.trace-event-logger_x.y.z.jar
+```
+To the launch command
+
+For instrumentation examples, see the [Trace Compass](https://github.com/eclipse-tracecompass/org.eclipse.tracecompass) git repo.
